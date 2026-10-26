@@ -1,0 +1,55 @@
+# 依赖
+node_modules/
+.pnp
+.pnp.js
+
+# 构建产物（插件加载的是 dist/，不入库）
+dist/
+dist-ssr/
+build/
+*.local
+
+# 环境变量：只提交 .env.example，真实配置不入库
+.env
+.env.*
+!.env.example
+
+# 日志
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 编辑器 / 系统
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 测试与覆盖率
+coverage/
+.nyc_output/
+
+# 临时文件
+.tmp-*
+.cache/
+.eslintcache
+
+# 用户导出的备份文件（避免误提交个人词库）
+*.word-buddy.json
+word-buddy-*.json
+word-buddy-*.csv
+
+# 词典数据：全量 ECDict 体积巨大，只保留精简版在 public/data
+dict/*.csv
+dict/*.zip
+public/data/ecdict-full.csv
+!public/data/ecdict-mini.csv
