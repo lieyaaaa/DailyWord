@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+/* Popup 固定宽度，Options 全屏铺开 */
+body[data-page='popup'] {
+  width: 400px;
+  min-height: 460px;
+}
+
+body[data-page='options'] {
+  min-height: 100vh;
+}
+
+@layer components {
+  .wb-btn {
+    @apply inline-flex items-center justify-center gap-1 rounded-lg px-3 py-2 text-sm font-medium
+      transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .wb-btn-primary {
+    @apply wb-btn bg-brand-500 text-white hover:bg-brand-600;
+  }
+  .wb-btn-ghost {
+    @apply wb-btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-100;
+  }
+  .wb-input {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm
+      outline-none placeholder:text-slate-400 focus:border-brand-500;
+  }
+  .wb-card {
+    @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm;
+  }
+  .wb-tag {
+    @apply inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-700;
+  }
+}

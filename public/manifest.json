@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "WordBuddy · 每日单词",
+  "version": "0.3.0",
+  "description": "离线优先的每日单词记录与 SM-2 间隔重复复习插件，支持 LLM 造句练习、AI 兜底释义与网页划词收录",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "WordBuddy · 快捷查词"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage", "alarms"],
+  "optional_host_permissions": [
+    "https://api.dictionaryapi.dev/*",
+    "https://open.bigmodel.cn/*",
+    "https://openrouter.ai/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content-script.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

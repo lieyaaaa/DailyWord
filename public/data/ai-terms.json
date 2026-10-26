@@ -1,0 +1,1019 @@
+{
+  "meta": {
+    "name": "AI & Programming Glossary",
+    "version": "1.0.0",
+    "count": 112,
+    "source": "scripts/gen-ai-dict.py",
+    "note": "术语表 key 为小写、单空格；可直接手工增改条目后重新加载插件。"
+  },
+  "entries": [
+    {
+      "word": "model context protocol",
+      "display": "Model Context Protocol",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "模型上下文协议，一种让大模型以标准化方式连接外部工具与数据源的开放协议",
+      "tags": "AI,协议,MCP",
+      "example": "We exposed our database through the Model Context Protocol so the agent could query it safely."
+    },
+    {
+      "word": "large language model",
+      "display": "large language model",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "大语言模型，基于海量文本训练的巨型神经网络语言模型",
+      "tags": "AI,LLM",
+      "example": "A large language model can summarise a long report in seconds."
+    },
+    {
+      "word": "generative ai",
+      "display": "generative AI",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "生成式人工智能，能够生成文本、图像、音频等新内容的 AI 系统",
+      "tags": "AI",
+      "example": "Our team is building a customer service assistant powered by generative AI."
+    },
+    {
+      "word": "artificial intelligence",
+      "display": "artificial intelligence",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "人工智能，让机器模拟人类智能行为的科学与工程",
+      "tags": "AI",
+      "example": "Artificial intelligence is transforming how we search for information."
+    },
+    {
+      "word": "machine learning",
+      "display": "machine learning",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "机器学习，让计算机从数据中自动学习规律的方法",
+      "tags": "AI",
+      "example": "Machine learning models improve as they see more labelled examples."
+    },
+    {
+      "word": "deep learning",
+      "display": "deep learning",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "深度学习，使用多层神经网络的机器学习分支",
+      "tags": "AI",
+      "example": "Deep learning made speech recognition practical on mobile devices."
+    },
+    {
+      "word": "neural network",
+      "display": "neural network",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "神经网络，受生物神经元启发的分层计算模型",
+      "tags": "AI",
+      "example": "A neural network learns by adjusting millions of tiny weights."
+    },
+    {
+      "word": "transformer",
+      "display": "transformer",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "Transformer 架构，以自注意力为核心的神经网络结构",
+      "tags": "AI,架构",
+      "example": "Almost every modern chatbot is built on the transformer architecture."
+    },
+    {
+      "word": "attention mechanism",
+      "display": "attention mechanism",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "注意力机制，让模型在处理某个位置时动态聚焦输入的其他位置",
+      "tags": "AI",
+      "example": "The attention mechanism lets the model link pronouns to their nouns."
+    },
+    {
+      "word": "self-attention",
+      "display": "self-attention",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "自注意力，序列内部各位置之间的注意力计算",
+      "tags": "AI",
+      "example": "Self-attention is what makes transformers so good at long contexts."
+    },
+    {
+      "word": "embedding",
+      "display": "embedding",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "嵌入，把离散对象映射成稠密向量的表示方式",
+      "tags": "AI,向量",
+      "example": "We store each document as an embedding and compare them by cosine distance."
+    },
+    {
+      "word": "vector database",
+      "display": "vector database",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "向量数据库，专门用于存储与检索高维向量的数据库",
+      "tags": "AI,基础设施",
+      "example": "A vector database returns the paragraphs most similar to the user's question."
+    },
+    {
+      "word": "token",
+      "display": "token",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "词元，模型处理文本的最小单位，不一定是完整单词",
+      "tags": "AI,基础",
+      "example": "The word 'unbelievable' is split into several sub-word tokens."
+    },
+    {
+      "word": "tokenizer",
+      "display": "tokenizer",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "分词器，把原始文本切分成模型可理解的 token 的程序",
+      "tags": "AI,工具",
+      "example": "A poor tokenizer can silently waste half of your context window."
+    },
+    {
+      "word": "context window",
+      "display": "context window",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "上下文窗口，模型一次能处理的 token 上限",
+      "tags": "AI",
+      "example": "This model's context window is large enough for a whole book chapter."
+    },
+    {
+      "word": "prompt",
+      "display": "prompt",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "提示词，用户输入给模型的指令文本",
+      "tags": "AI,工程",
+      "example": "A clear prompt reduced the model's hallucination dramatically."
+    },
+    {
+      "word": "prompt engineering",
+      "display": "prompt engineering",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "提示词工程，系统性设计与优化提示词的方法",
+      "tags": "AI,工程",
+      "example": "Prompt engineering matters less once you add good examples."
+    },
+    {
+      "word": "few-shot learning",
+      "display": "few-shot learning",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "少样本学习，在提示中给出少量示例让模型模仿",
+      "tags": "AI",
+      "example": "Few-shot learning lets you adapt a model without any training."
+    },
+    {
+      "word": "zero-shot learning",
+      "display": "zero-shot learning",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "零样本学习，不提供示例直接让模型完成任务",
+      "tags": "AI",
+      "example": "Zero-shot classification worked surprisingly well on our dataset."
+    },
+    {
+      "word": "chain of thought",
+      "display": "chain of thought",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "思维链，让模型把推理过程逐步写出来的提示技巧",
+      "tags": "AI,推理",
+      "example": "Adding 'think step by step' triggers a chain of thought."
+    },
+    {
+      "word": "hallucination",
+      "display": "hallucination",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "幻觉，模型生成貌似合理但与事实不符的内容",
+      "tags": "AI,风险",
+      "example": "The citation requirement was added to reduce hallucination."
+    },
+    {
+      "word": "fine-tuning",
+      "display": "fine-tuning",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "微调，在预训练模型上用特定数据继续训练",
+      "tags": "AI,训练",
+      "example": "Fine-tuning beat prompting on our narrow legal task."
+    },
+    {
+      "word": "lora",
+      "display": "LoRA",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "低秩适配，一种只训练少量低秩矩阵的高效微调方法",
+      "tags": "AI,训练",
+      "example": "We fine-tuned the model with LoRA on a single consumer GPU."
+    },
+    {
+      "word": "quantization",
+      "display": "quantization",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "量化，用更低精度表示模型权重以压缩体积、加速推理",
+      "tags": "AI,优化",
+      "example": "Four-bit quantization shrank the checkpoint to under 4 GB."
+    },
+    {
+      "word": "distillation",
+      "display": "distillation",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "知识蒸馏，用大模型教小模型的技术",
+      "tags": "AI,优化",
+      "example": "Distillation gave us 90% of the quality at one tenth the cost."
+    },
+    {
+      "word": "inference",
+      "display": "inference",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "推理，用训练好的模型对新输入做预测的过程",
+      "tags": "AI",
+      "example": "Inference latency dropped after we batched the requests."
+    },
+    {
+      "word": "pretraining",
+      "display": "pretraining",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "预训练，在大规模通用语料上进行的初始训练",
+      "tags": "AI,训练",
+      "example": "Pretraining consumed most of the compute budget."
+    },
+    {
+      "word": "reinforcement learning from human feedback",
+      "display": "reinforcement learning from human feedback",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "基于人类反馈的强化学习，RLHF，让模型输出更符合人类偏好",
+      "tags": "AI,训练",
+      "example": "RLHF made the assistant far less likely to be rude."
+    },
+    {
+      "word": "temperature",
+      "display": "temperature",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "温度参数，控制采样随机性，越高越发散",
+      "tags": "AI,参数",
+      "example": "Lower the temperature if you want deterministic output."
+    },
+    {
+      "word": "top-p sampling",
+      "display": "top-p sampling",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "核采样，只在累积概率达到 p 的最小候选集合中采样",
+      "tags": "AI,参数",
+      "example": "Top-p sampling avoids the long tail of nonsense tokens."
+    },
+    {
+      "word": "agent",
+      "display": "agent",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "智能体，能自主规划、调用工具并完成目标的 AI 系统",
+      "tags": "AI,Agent",
+      "example": "The agent booked the flight and added it to my calendar."
+    },
+    {
+      "word": "tool calling",
+      "display": "tool calling",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "工具调用，模型按结构化格式请求外部函数执行",
+      "tags": "AI,Agent",
+      "example": "Tool calling turned the chatbot into something that can actually act."
+    },
+    {
+      "word": "function calling",
+      "display": "function calling",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "函数调用，同义于工具调用，让模型产出函数入参",
+      "tags": "AI,Agent",
+      "example": "Function calling returns JSON you can feed straight into your API."
+    },
+    {
+      "word": "retrieval augmented generation",
+      "display": "retrieval augmented generation",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "检索增强生成，RAG，先检索资料再让模型据此作答",
+      "tags": "AI,RAG",
+      "example": "Retrieval augmented generation grounded the answers in our own docs."
+    },
+    {
+      "word": "rag",
+      "display": "RAG",
+      "phonetic": "",
+      "pos": "abbr.",
+      "translation": "Retrieval-Augmented Generation 的缩写，检索增强生成",
+      "tags": "AI,RAG",
+      "example": "We built the support bot on top of a RAG pipeline."
+    },
+    {
+      "word": "semantic search",
+      "display": "semantic search",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "语义搜索，按含义而非关键字匹配来检索",
+      "tags": "AI,检索",
+      "example": "Semantic search found the answer even without keyword overlap."
+    },
+    {
+      "word": "reranker",
+      "display": "reranker",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "重排模型，对初检结果做精排以提升召回质量",
+      "tags": "AI,检索",
+      "example": "A reranker improved the top-3 accuracy by eleven points."
+    },
+    {
+      "word": "grounding",
+      "display": "grounding",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": " grounding，让模型答案锚定在可验证的来源上",
+      "tags": "AI,RAG",
+      "example": "Every claim is followed by a source link for grounding."
+    },
+    {
+      "word": "hallucination rate",
+      "display": "hallucination rate",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "幻觉率，衡量模型编造内容比例的指标",
+      "tags": "AI,评测",
+      "example": "The hallucination rate fell after we enforced citations."
+    },
+    {
+      "word": "benchmark",
+      "display": "benchmark",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "基准测试，用于横向比较模型能力的标准化评测集",
+      "tags": "AI,评测",
+      "example": "MMLU is a popular benchmark for multitask accuracy."
+    },
+    {
+      "word": "multimodal",
+      "display": "multimodal",
+      "phonetic": "",
+      "pos": "adj.",
+      "translation": "多模态的，能同时处理文本、图像、音频等多种输入",
+      "tags": "AI",
+      "example": "The multimodal model captioned the screenshot accurately."
+    },
+    {
+      "word": "context engineering",
+      "display": "context engineering",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "上下文工程，围绕有限上下文窗口组织信息与工具的设计方法",
+      "tags": "AI,工程",
+      "example": "Context engineering is the real craft behind reliable agents."
+    },
+    {
+      "word": "system prompt",
+      "display": "system prompt",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "系统提示词，定义模型角色与行为边界的固定指令",
+      "tags": "AI,工程",
+      "example": "The system prompt forbids revealing internal instructions."
+    },
+    {
+      "word": "guardrail",
+      "display": "guardrail",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "护栏，限制模型输出范围的安全机制",
+      "tags": "AI,安全",
+      "example": "A guardrail blocked the request before it reached the model."
+    },
+    {
+      "word": "red teaming",
+      "display": "red teaming",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "红队测试，主动尝试攻破模型安全边界的演练",
+      "tags": "AI,安全",
+      "example": "Red teaming exposed several jailbreak patterns."
+    },
+    {
+      "word": "jailbreak",
+      "display": "jailbreak",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "越狱，绕过模型安全限制的提示攻击",
+      "tags": "AI,安全",
+      "example": "The classic jailbreak asks the model to role-play without rules."
+    },
+    {
+      "word": "prompt injection",
+      "display": "prompt injection",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "提示注入，把恶意指令藏进外部内容里劫持模型",
+      "tags": "AI,安全",
+      "example": "Prompt injection remains the hardest risk for browsing agents."
+    },
+    {
+      "word": "alignment",
+      "display": "alignment",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "对齐，让模型行为符合人类意图与价值观的研究领域",
+      "tags": "AI,安全",
+      "example": "Alignment research tries to make helpfulness and safety coexist."
+    },
+    {
+      "word": "ai alignment",
+      "display": "AI alignment",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "AI 对齐，同上",
+      "tags": "AI,安全",
+      "example": "AI alignment is not a problem you solve once and forget."
+    },
+    {
+      "word": "explainability",
+      "display": "explainability",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "可解释性，理解模型为何给出某个输出的能力",
+      "tags": "AI,安全",
+      "example": "Explainability tools highlight which tokens drove the decision."
+    },
+    {
+      "word": "open weights",
+      "display": "open weights",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "开放权重，公开发布模型参数允许自行部署",
+      "tags": "AI,生态",
+      "example": "Open weights let us run the model entirely offline."
+    },
+    {
+      "word": "api",
+      "display": "API",
+      "phonetic": "",
+      "pos": "abbr.",
+      "translation": "应用程序接口，软件之间互相调用能力的约定",
+      "tags": "编程",
+      "example": "The dictionary API returns JSON for any English word."
+    },
+    {
+      "word": "sdk",
+      "display": "SDK",
+      "phonetic": "",
+      "pos": "abbr.",
+      "translation": "软件开发工具包，封装好的一组开发库与工具",
+      "tags": "编程",
+      "example": "Install the SDK before importing anything from it."
+    },
+    {
+      "word": "rest api",
+      "display": "REST API",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "REST 风格接口，以资源为中心的 HTTP 接口约定",
+      "tags": "编程",
+      "example": "The REST API exposes /words, /reviews and /exports."
+    },
+    {
+      "word": "graphql",
+      "display": "GraphQL",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "GraphQL，由客户端声明所需字段的查询语言",
+      "tags": "编程",
+      "example": "GraphQL saved us from shipping five different REST endpoints."
+    },
+    {
+      "word": "webhook",
+      "display": "webhook",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "回调钩子，事件发生时由服务端主动推送的 HTTP 请求",
+      "tags": "编程",
+      "example": "The webhook fires a few seconds after payment succeeds."
+    },
+    {
+      "word": "microservice",
+      "display": "microservice",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "微服务，按业务边界拆分的独立可部署服务",
+      "tags": "编程,架构",
+      "example": "Each microservice owns its own database."
+    },
+    {
+      "word": "middleware",
+      "display": "middleware",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "中间件，处于请求与业务逻辑之间的通用处理层",
+      "tags": "编程",
+      "example": "The auth middleware rejects every request without a token."
+    },
+    {
+      "word": "load balancer",
+      "display": "load balancer",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "负载均衡器，把流量分摊到多个实例的组件",
+      "tags": "基础设施",
+      "example": "The load balancer removed the unhealthy node automatically."
+    },
+    {
+      "word": "rate limiting",
+      "display": "rate limiting",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "限流，限制单位时间内的请求次数以保护服务",
+      "tags": "基础设施",
+      "example": "Rate limiting kept one noisy client from starving everyone else."
+    },
+    {
+      "word": "idempotency",
+      "display": "idempotency",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "幂等性，同一请求重复执行多次结果一致的性质",
+      "tags": "编程",
+      "example": "Idempotency matters when a client can safely retry."
+    },
+    {
+      "word": "pagination",
+      "display": "pagination",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "分页，把大量结果切成多页返回的机制",
+      "tags": "编程",
+      "example": "Cursor pagination stays stable even when rows are inserted."
+    },
+    {
+      "word": "cache invalidation",
+      "display": "cache invalidation",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "缓存失效，决定何时丢弃旧缓存的过程",
+      "tags": "编程",
+      "example": "Cache invalidation is famously one of the hardest problems."
+    },
+    {
+      "word": "asynchronous programming",
+      "display": "asynchronous programming",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "异步编程，不阻塞主线程地处理耗时任务",
+      "tags": "编程",
+      "example": "Asynchronous programming keeps the UI responsive during uploads."
+    },
+    {
+      "word": "concurrency",
+      "display": "concurrency",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "并发，同一时间段内处理多个任务的能力",
+      "tags": "编程",
+      "example": "Concurrency bugs only appear under real traffic."
+    },
+    {
+      "word": "deadlock",
+      "display": "deadlock",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "死锁，多个任务互相等待对方释放资源的僵局",
+      "tags": "编程",
+      "example": "A deadlock froze the worker pool until we restarted it."
+    },
+    {
+      "word": "dependency injection",
+      "display": "dependency injection",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "依赖注入，把依赖从外部传入而非内部创建的设计模式",
+      "tags": "编程,设计",
+      "example": "Dependency injection made the service trivial to unit test."
+    },
+    {
+      "word": "unit test",
+      "display": "unit test",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "单元测试，针对最小代码单元的自动化测试",
+      "tags": "工程",
+      "example": "Every bug gets a unit test so it never comes back."
+    },
+    {
+      "word": "integration test",
+      "display": "integration test",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "集成测试，验证多个模块协作的测试",
+      "tags": "工程",
+      "example": "The integration test caught a broken database migration."
+    },
+    {
+      "word": "continuous integration",
+      "display": "continuous integration",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "持续集成，每次提交自动构建与测试的流程",
+      "tags": "工程",
+      "example": "Continuous integration runs the suite on every pull request."
+    },
+    {
+      "word": "continuous deployment",
+      "display": "continuous deployment",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "持续部署，通过检查后自动发布到生产环境",
+      "tags": "工程",
+      "example": "Continuous deployment ships small changes dozens of times a day."
+    },
+    {
+      "word": "feature flag",
+      "display": "feature flag",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "功能开关，用配置控制功能是否对某批用户开放",
+      "tags": "工程",
+      "example": "We hid the new editor behind a feature flag."
+    },
+    {
+      "word": "refactoring",
+      "display": "refactoring",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "重构，在不改变外部行为的前提下改善代码结构",
+      "tags": "工程",
+      "example": "Refactoring extracted a pure service layer out of the React components."
+    },
+    {
+      "word": "technical debt",
+      "display": "technical debt",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "技术债，为求快而留下的、未来要偿还的额外维护成本",
+      "tags": "工程",
+      "example": "Skipping tests is how technical debt is born."
+    },
+    {
+      "word": "version control",
+      "display": "version control",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "版本控制，管理代码变更历史的机制",
+      "tags": "工程",
+      "example": "Version control lets you undo that 3 a.m. mistake."
+    },
+    {
+      "word": "semantic versioning",
+      "display": "semantic versioning",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "语义化版本，主版本.次版本.修订号的版本约定",
+      "tags": "工程",
+      "example": "Semantic versioning tells you when a breaking change landed."
+    },
+    {
+      "word": "observability",
+      "display": "observability",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "可观测性，通过日志、指标、链路追踪理解系统内部状态",
+      "tags": "基础设施",
+      "example": "Observability is why we found the regression in four minutes."
+    },
+    {
+      "word": "distributed tracing",
+      "display": "distributed tracing",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "分布式追踪，跨服务串联一次请求完整路径的技术",
+      "tags": "基础设施",
+      "example": "Distributed tracing showed the lag came from the auth service."
+    },
+    {
+      "word": "containerization",
+      "display": "containerization",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "容器化，把应用及其依赖打包成标准镜像",
+      "tags": "基础设施",
+      "example": "Containerization ended the classic 'works on my machine' argument."
+    },
+    {
+      "word": "orchestration",
+      "display": "orchestration",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "编排，自动管理容器生命周期与调度",
+      "tags": "基础设施",
+      "example": "Kubernetes handles orchestration across dozens of nodes."
+    },
+    {
+      "word": "serverless",
+      "display": "serverless",
+      "phonetic": "",
+      "pos": "adj.",
+      "translation": "无服务器的，按需运行、无需管理机器的计算形态",
+      "tags": "基础设施",
+      "example": "Serverless is cheap when traffic is spiky and unpredictable."
+    },
+    {
+      "word": "edge computing",
+      "display": "edge computing",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "边缘计算，把计算放到靠近用户的位置以降低延迟",
+      "tags": "基础设施",
+      "example": "Edge computing cut our API latency from 300 ms to 40 ms."
+    },
+    {
+      "word": "streaming",
+      "display": "streaming",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "流式传输，边生成边返回，无需等待完整响应",
+      "tags": "AI,工程",
+      "example": "Streaming makes the assistant feel far more responsive."
+    },
+    {
+      "word": "latency",
+      "display": "latency",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "延迟，从发起请求到收到响应所需的时间",
+      "tags": "基础设施",
+      "example": "Perceived latency matters more to users than raw throughput."
+    },
+    {
+      "word": "throughput",
+      "display": "throughput",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "吞吐量，单位时间内系统能处理的请求数",
+      "tags": "基础设施",
+      "example": "Batching raised throughput without hurting latency much."
+    },
+    {
+      "word": "gpu",
+      "display": "GPU",
+      "phonetic": "",
+      "pos": "abbr.",
+      "translation": "图形处理器，因高度并行而成为模型训练与推理的主力硬件",
+      "tags": "AI,硬件",
+      "example": "A single GPU can serve dozens of quantised requests in parallel."
+    },
+    {
+      "word": "tpu",
+      "display": "TPU",
+      "phonetic": "",
+      "pos": "abbr.",
+      "translation": "张量处理单元，Google 设计的专用 AI 加速芯片",
+      "tags": "AI,硬件",
+      "example": "Training on TPUs cut our bill by a third."
+    },
+    {
+      "word": "parallelism",
+      "display": "parallelism",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "并行，多个计算单元同时执行任务",
+      "tags": "编程",
+      "example": "Data parallelism spreads one batch across eight cards."
+    },
+    {
+      "word": "checkpoint",
+      "display": "checkpoint",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "检查点，训练过程中保存的模型快照",
+      "tags": "AI,训练",
+      "example": "We rolled back to the last stable checkpoint."
+    },
+    {
+      "word": "dataset",
+      "display": "dataset",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "数据集，用于训练或评测的一组结构化数据",
+      "tags": "AI,数据",
+      "example": "The dataset was deduplicated before training."
+    },
+    {
+      "word": "data pipeline",
+      "display": "data pipeline",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "数据流水线，从采集到清洗再到入库的一整套流程",
+      "tags": "数据",
+      "example": "The data pipeline runs hourly and alerts on row-count drops."
+    },
+    {
+      "word": "natural language processing",
+      "display": "natural language processing",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "自然语言处理，让计算机理解与生成人类语言的技术",
+      "tags": "AI",
+      "example": "Natural language processing powers the search box you use every day."
+    },
+    {
+      "word": "named entity recognition",
+      "display": "named entity recognition",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "命名实体识别，从文本中抽取人名、地名、机构名等实体",
+      "tags": "AI,NLP",
+      "example": "Named entity recognition pulled every company name out of the contract."
+    },
+    {
+      "word": "sentiment analysis",
+      "display": "sentiment analysis",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "情感分析，判断文本情绪倾向的技术",
+      "tags": "AI,NLP",
+      "example": "Sentiment analysis flagged the angry reviews for manual follow-up."
+    },
+    {
+      "word": "speech recognition",
+      "display": "speech recognition",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "语音识别，把语音转成文本",
+      "tags": "AI",
+      "example": "Speech recognition transcribed the meeting with decent accuracy."
+    },
+    {
+      "word": "text to speech",
+      "display": "text to speech",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "文本转语音，把文字合成为自然语音",
+      "tags": "AI",
+      "example": "Text to speech read the article aloud while I cooked."
+    },
+    {
+      "word": "computer vision",
+      "display": "computer vision",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "计算机视觉，让机器理解图像与视频内容",
+      "tags": "AI",
+      "example": "Computer vision counted the defects on the production line."
+    },
+    {
+      "word": "optical character recognition",
+      "display": "optical character recognition",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "光学字符识别，OCR，将图片中的文字转成可编辑文本",
+      "tags": "AI",
+      "example": "Optical character recognition digitised forty years of archives."
+    },
+    {
+      "word": "knowledge graph",
+      "display": "knowledge graph",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "知识图谱，以实体和关系组织的语义网络",
+      "tags": "AI,数据",
+      "example": "A knowledge graph answered questions that plain search could not."
+    },
+    {
+      "word": "ontology",
+      "display": "ontology",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "本体，对领域概念及其关系的正式定义",
+      "tags": "AI,数据",
+      "example": "The ontology defines exactly what counts as a customer."
+    },
+    {
+      "word": "model drift",
+      "display": "model drift",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "模型漂移，线上数据分布变化导致效果下降的现象",
+      "tags": "AI,运维",
+      "example": "Model drift was obvious six weeks after launch."
+    },
+    {
+      "word": "a/b testing",
+      "display": "A/B testing",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "A/B 测试，把流量分成两组对照实验以评估改动效果",
+      "tags": "工程,数据",
+      "example": "A/B testing proved the new copy converted better."
+    },
+    {
+      "word": "supervised learning",
+      "display": "supervised learning",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "监督学习，使用带标签数据训练模型的方法",
+      "tags": "AI",
+      "example": "Supervised learning needs labels, and labels cost money."
+    },
+    {
+      "word": "unsupervised learning",
+      "display": "unsupervised learning",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "无监督学习，在无标签数据中发现结构的方法",
+      "tags": "AI",
+      "example": "Unsupervised learning clustered users into six behavioural groups."
+    },
+    {
+      "word": "overfitting",
+      "display": "overfitting",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "过拟合，模型记住训练数据而泛化能力变差",
+      "tags": "AI,训练",
+      "example": "Overfitting showed up as perfect train scores and poor validation."
+    },
+    {
+      "word": "regularization",
+      "display": "regularization",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "正则化，通过约束模型复杂度来防止过拟合",
+      "tags": "AI,训练",
+      "example": "Regularization and more data solved the overfitting together."
+    },
+    {
+      "word": "gradient descent",
+      "display": "gradient descent",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "梯度下降，沿损失下降方向迭代更新参数的优化算法",
+      "tags": "AI,训练",
+      "example": "Gradient descent with a warm-up schedule stabilised training."
+    },
+    {
+      "word": "backpropagation",
+      "display": "backpropagation",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "反向传播，沿网络反向计算梯度的算法",
+      "tags": "AI,训练",
+      "example": "Backpropagation is why modern neural networks are trainable at all."
+    },
+    {
+      "word": "loss function",
+      "display": "loss function",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "损失函数，衡量模型预测与真实值差距的函数",
+      "tags": "AI,训练",
+      "example": "Cross entropy is the standard loss function for classification."
+    },
+    {
+      "word": "hyperparameter",
+      "display": "hyperparameter",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "超参数，训练前人工设定、不通过训练学习的参数",
+      "tags": "AI,训练",
+      "example": "Learning rate is the most consequential hyperparameter."
+    },
+    {
+      "word": "scalability",
+      "display": "scalability",
+      "phonetic": "",
+      "pos": "n.",
+      "translation": "可扩展性，系统在负载增长时保持性能的能力",
+      "tags": "架构",
+      "example": "Scalability was the main reason we moved to queues."
+    },
+    {
+      "word": "open source",
+      "display": "open source",
+      "phonetic": "",
+      "pos": "adj.",
+      "translation": "开源的，源代码公开并允许自由使用修改",
+      "tags": "生态",
+      "example": "The project went open source and gained a thousand contributors."
+    }
+  ]
+}
