@@ -33,3 +33,22 @@ export function diffDays(a: string, b: string): number {
 export function isDue(nextReviewDate: string, today: string = toDateKey()): boolean {
   return nextReviewDate <= today;
 }
+
+/**
+ * 单词级到期判定（含日内精确调度）：
+ *  - nextReviewDate < today          -> 肯定到期（含漏掉的日内复习）
+ *  - nextReviewDate == today 且无 dueAt -> 当天零点起到期（旧行为）
+ *  - nextReviewDate == today 且有 dueAt -> 时间到了才到期
+ *
+ * wordRepo 的索引查询（nextReviewDate <= today）只做粗筛，必须再过这道滤网，
+ * 否则「今天 22:00 该复习」的词早上 8 点就混进队列了。
+ */
+export function isWordDue(
+  word: { nextReviewDate: string; dueAt?: number },
+  today: string = toDateKey(),
+  now: number = Date.now(),
+): boolean {
+  if (word.nextReviewDate < today) return true;
+  if (word.nextReviewDate > today) return false;
+  return word.dueAt == null || word.dueAt <= now;
+}

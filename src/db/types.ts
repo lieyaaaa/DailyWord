@@ -58,8 +58,19 @@ export interface Word {
   easeFactor: number;
   /** 易错次数（quality < 3 累计） */
   lapses: number;
-  /** 下次复习日期 YYYY-MM-DD */
+  /** 下次复习日期 YYYY-MM-DD。日内复习时是「今天」，精确时刻由 dueAt 决定 */
   nextReviewDate: string;
+  /**
+   * 下次复习的精确时间戳（毫秒）。仅学习阶段的日内复习（5 分钟 / 30 分钟 / 12 小时）使用：
+   * nextReviewDate 索引保证当天能查到，dueAt <= now 才算真正到期。
+   * 按天调度的词不写这个字段（当天零点起即到期，与旧版行为一致）。
+   */
+  dueAt?: number;
+  /**
+   * 调度阶段：learning（艾宾浩斯阶梯）| review（SM-2 膨胀）。
+   * 可选是为了兼容 V3 之前的旧数据（旧引擎从第一次复习起就走天级膨胀）。
+   */
+  phase?: 'learning' | 'review';
   /** 上次复习时间戳 */
   lastReviewedAt?: number;
   /** 造句校验通过次数 */
@@ -129,8 +140,23 @@ export type NewWordInput = Pick<Word, 'word' | 'dateTag'> &
       | 'tags'
       | 'source'
       | 'nextReviewDate'
+      // 备份恢复：CSV/JSON 里带着复习进度，必须原样回填，
+      // 否则「导出再导入」等于把用户的 SM-2 进度清零。
+      | 'repetitions'
+      | 'interval'
+      | 'easeFactor'
+      | 'lapses'
+      | 'lastReviewedAt'
+      | 'phase'
+      | 'dueAt'
     >
-  >;
+  > & {
+    /**
+     * 备份文件中该词条在**旧库**里的 id。
+     * 仅导入时使用，用于把复习流水重新挂到新 id 上（见 BackupService）。
+     */
+    legacyId?: number;
+  };
 
 /* ------------------------------------------------------------------ */
 /*                          复习会话（Session）                         */
