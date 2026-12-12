@@ -5,12 +5,13 @@ import {
   buildCSVBackup,
   buildJSONBackup,
   downloadText,
-  exportDocument,
   importFromText,
   markBackedUp,
+  MAX_IMPORT_BYTES,
   type ImportReport,
 } from '../../core/BackupService';
-import { clearAll, countAll, countDue, countReviewLogs } from '../../db/wordRepo';
+import { downloadSheetHTML, printSheet } from '../../core/SheetExportService';
+import { clearAll, countAll, countDue, countReviewLogs, getAllWords } from '../../db/wordRepo';
 import { toDateKey } from '../../shared/date';
 
 /** 数据管理：导出备份、导入恢复、清空数据 */
@@ -34,6 +35,13 @@ export function DataPanel() {
   };
 
   const onImport = async (file: File) => {
+    // 先按体积拦截：file.text() 会把整个文件读进内存，几十 MB 的文件直接卡死主线程
+    if (file.size > MAX_IMPORT_BYTES) {
+      setMessage(
+        `文件过大（${(file.size / 1024 / 1024).toFixed(1)}MB），上限 ${MAX_IMPORT_BYTES / 1024 / 1024}MB，请拆分后再导入`,
+      );
+      return;
+    }
     const text = await file.text();
     const format = file.name.toLowerCase().endsWith('.csv') ? 'csv' : 'json';
     const result = await importFromText(text, format);
@@ -51,12 +59,29 @@ export function DataPanel() {
     setMessage('已清空全部数据');
   };
 
-  const onExportDoc = async (format: 'pdf' | 'docx') => {
-    try {
-      await exportDocument(format);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : String(error));
+  /** 艾宾浩斯记忆表：新窗口打开并调起打印（可另存 PDF） */
+  const onPrintSheet = async () => {
+    const words = await getAllWords();
+    if (words.length === 0) {
+      setMessage('词库为空，没有可导出的单词');
+      return;
     }
+    if (printSheet(words)) {
+      setMessage('已在预览窗口打开记忆表，使用打印对话框可另存为 PDF');
+    } else {
+      setMessage('预览窗口被浏览器拦截，请允许弹出窗口后重试，或改用「下载记忆表 HTML」');
+    }
+  };
+
+  /** 艾宾浩斯记忆表：下载自包含 HTML 文件 */
+  const onDownloadSheet = async () => {
+    const words = await getAllWords();
+    if (words.length === 0) {
+      setMessage('词库为空，没有可导出的单词');
+      return;
+    }
+    const name = downloadSheetHTML(words);
+    setMessage(`已下载记忆表：${name}（浏览器打开后 Ctrl+P 可转 PDF）`);
   };
 
   return (
@@ -91,11 +116,23 @@ export function DataPanel() {
           <button type="button" className="wb-btn-ghost" onClick={() => void onExport('csv')}>
             导出 CSV
           </button>
-          <button type="button" className="wb-btn-ghost" onClick={() => void onExportDoc('pdf')}>
-            导出 PDF（V2.0）
+        </div>
+        <p className="mt-2 text-xs text-slate-400">
+          JSON 含全部复习记录（推荐）；CSV 仅含单词与进度。
+        </p>
+      </section>
+
+      <section className="wb-card">
+        <h3 className="text-sm font-semibold">艾宾浩斯记忆表</h3>
+        <p className="mt-1 text-xs text-slate-500">
+          按词书分组的打印版单词表（No. / Word / Meaning），适合打印后脱离屏幕背诵。
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button type="button" className="wb-btn-primary" onClick={() => void onPrintSheet()}>
+            打印 / 另存 PDF
           </button>
-          <button type="button" className="wb-btn-ghost" onClick={() => void onExportDoc('docx')}>
-            导出 Word（V2.0）
+          <button type="button" className="wb-btn-ghost" onClick={() => void onDownloadSheet()}>
+            下载记忆表 HTML
           </button>
         </div>
       </section>

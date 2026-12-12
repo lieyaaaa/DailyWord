@@ -7,7 +7,7 @@ import {
   type LLMProvider,
   type LLMSettings,
 } from '../../core/LLMService';
-import { dictionaryService } from '../../core/DictionaryService';
+import { dictionaryService, type DictionaryStats } from '../../core/DictionaryService';
 import { ensureHostPermissions, getChrome } from '../../shared/chrome';
 import { STORAGE_KEY_DEBUG_CS } from '../../shared/constants';
 import { env } from '../../shared/env';
@@ -22,7 +22,12 @@ export function SettingsPanel() {
   const [settings, setSettings] = useState<LLMSettings>();
   const [status, setStatus] = useState('');
   const [testing, setTesting] = useState(false);
-  const [dictStats, setDictStats] = useState({ loaded: false, size: 0, sources: [] as string[] });
+  const [dictStats, setDictStats] = useState<DictionaryStats>({
+    loaded: false,
+    size: 0,
+    sources: [],
+    skipped: [],
+  });
   const [debugCS, setDebugCS] = useState(false);
   const [ping, setPing] = useState('');
 
@@ -214,9 +219,21 @@ export function SettingsPanel() {
             <dd className="truncate">{dictStats.sources.join('、') || '尚未触发加载'}</dd>
           </div>
         </dl>
+        {dictStats.skipped.length > 0 ? (
+          <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-2">
+            <p className="text-xs font-medium text-amber-800">以下数据源未生效：</p>
+            <ul className="mt-1 space-y-1 text-xs text-amber-700">
+              {dictStats.skipped.map((item) => (
+                <li key={item.source}>
+                  <code>{item.source}</code> — {item.reason}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         <p className="mt-2 text-xs text-slate-400">
-          内置精简词典约 400 条；接入完整 ECDict 请执行 <code>python scripts/build-dict.py</code>，
-          详见 dict/README.md。
+          内置 AI 术语表（112 条）+ ECDict 精简版；接入完整 ECDict 请执行{' '}
+          <code>python scripts/build-dict.py --topn 30000</code>，详见 dict/README.md。
         </p>
         <button type="button" className="wb-btn-ghost mt-2" onClick={() => void reloadDict()}>
           重新加载词典

@@ -1,8 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ReviewPanel, type ReviewRequest } from './ReviewPanel';
 import { LibraryPanel } from './LibraryPanel';
 import { DataPanel } from './DataPanel';
 import { SettingsPanel } from './SettingsPanel';
+import { enrichMissingDefinitionsOnce, flushPendingWordsOnce } from '../../core/WordService';
 
 type TabKey = 'review' | 'library' | 'data' | 'settings';
 
@@ -22,6 +23,12 @@ const TABS: Array<{ key: TabKey; label: string }> = [
 export function Options() {
   const [tab, setTab] = useState<TabKey>('review');
   const [reviewRequest, setReviewRequest] = useState<ReviewRequest | null>(null);
+
+  // 与 Popup 同样的两件事：归档划词队列 + 给空着释义的词补一次离线词典。
+  // 跨页面锁保证与 Popup 同时打开时只有一个页面在跑。
+  useEffect(() => {
+    void flushPendingWordsOnce().then(() => enrichMissingDefinitionsOnce(50));
+  }, []);
 
   /** 词库面板的批量操作：切到复习页并开一轮自选会话 */
   const startBatch = useCallback((wordIds: number[], mode: 'recall' | 'coach', title: string) => {

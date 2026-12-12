@@ -3,7 +3,14 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { DueBadge } from '../../components/DueBadge';
 import { TagInput } from '../../components/TagInput';
 import { useDueWords } from '../../hooks/useDueWords';
-import { captureWord, defineByAI, flushPendingWords, listRecentWords, previewWord } from '../../core/WordService';
+import {
+  captureWord,
+  defineByAI,
+  enrichMissingDefinitionsOnce,
+  flushPendingWordsOnce,
+  listRecentWords,
+  previewWord,
+} from '../../core/WordService';
 import type { DictionaryEntry } from '../../core/DictionaryService';
 import { listAllTags } from '../../db/wordRepo';
 import { openOptionsPage } from '../../shared/chrome';
@@ -28,11 +35,19 @@ export function Popup() {
   const tagSuggestions = useLiveQuery(() => listAllTags(), []) ?? [];
   const recent = useLiveQuery(() => listRecentWords(5), []) ?? [];
 
-  // Content Script 划词抓取的词暂存于 storage 队列，打开 Popup 时统一归档落库
+  // Content Script 划词抓取的词暂存于 storage 队列，打开 Popup 时统一归档落库；
+  // 顺带给「当时词典没命中而空着释义」的词补一次离线词典。
+  // 两者都带跨页面锁，StrictMode 双跑 / Popup 与 Options 同时打开都只会执行一次。
   useEffect(() => {
-    void flushPendingWords().then((result) => {
-      if (result.imported > 0) setToast(`已从网页划词收录 ${result.imported} 个单词`);
+    let alive = true;
+    void flushPendingWordsOnce().then((result) => {
+      if (!alive) return;
+      if (result && result.imported > 0) setToast(`已从网页划词收录 ${result.imported} 个单词`);
+      return enrichMissingDefinitionsOnce(30);
     });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const onLookup = async () => {

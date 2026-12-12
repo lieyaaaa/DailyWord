@@ -1,4 +1,5 @@
-import type { ReviewQuality, Word } from '../db/types';
+import type { ReviewQuality, Word, WordMeaning } from '../db/types';
+import { normalizeTerm } from '../shared/term';
 
 /**
  * Service Worker 里的「裸 IndexedDB」写入器。
@@ -61,11 +62,6 @@ function requestToPromise<T>(req: IDBRequest<T>): Promise<T> {
   });
 }
 
-/** 词条归一化（与 src/shared/text.ts 的 normalizeWord 保持一致） */
-export function normalizeTerm(raw: string): string {
-  return raw.trim().toLowerCase().replace(/\s+/g, ' ');
-}
-
 /** 新词的 SM-2 初始状态（与 src/db/wordRepo.ts 的 INITIAL_SRS 保持一致） */
 const INITIAL_SRS = {
   repetitions: 0,
@@ -81,6 +77,10 @@ export interface PendingCapture {
   tags?: string[];
   url?: string;
   pageTitle?: string;
+  /** 查词典得到的释义（划词入库时会先查一次，命中则带上；没有就留空，由 UI 侧补） */
+  meanings?: WordMeaning[];
+  phonetic?: string;
+  example?: string;
 }
 
 export type SaveOutcome = 'created' | 'merged' | 'skipped';
@@ -88,73 +88,148 @@ export type SaveOutcome = 'created' | 'merged' | 'skipped';
 export interface SaveResult extends Record<string, unknown> {
   outcome: SaveOutcome;
   id?: number;
+  /** 释义是本次写入带上的（划词命中离线词典） */
+  withDefinition?: boolean;
 }
 
 /**
  * 写入一个划词（同一天重复 -> 合并标签，不重复建条目）。
+ *
+ * 与「补释义」相关的一条规则：已存在的记录如果 meanings 为空，而本次传入了释义，
+ * 会就地补齐并把 outcome 记为 'merged'。这样用户在划词后觉得「当时没查到」、
+ * 后来词典修好了重新划同一个词，也能把释义补上，不必手动编辑。
+ *
  * 任何异常都向上抛，由调用方降级到「待收录队列」。
  */
 export async function saveCapturedWord(capture: PendingCapture): Promise<SaveResult> {
   const word = normalizeTerm(capture.word);
   if (!word) throw new Error('empty word');
-
-  const dateTag = todayKey();
   const db = await openDatabase();
   try {
+    return await writeCapturedWord(db, capture);
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * 写入 + 统计到期数，共用**同一个数据库连接**。
+ * 早期版本先写库再单独统计徽章，等于每次划词都要 open/close 两遍 IndexedDB。
+ */
+export async function saveCapturedWordWithDueCount(
+  capture: PendingCapture,
+): Promise<{ save: SaveResult; due: number }> {
+  const word = normalizeTerm(capture.word);
+  if (!word) throw new Error('empty word');
+  const db = await openDatabase();
+  try {
+    const save = await writeCapturedWord(db, capture);
+    const due = await countDueIn(db);
+    return { save, due };
+  } finally {
+    db.close();
+  }
+}
+
+async function writeCapturedWord(db: IDBDatabase, capture: PendingCapture): Promise<SaveResult> {
+  const word = normalizeTerm(capture.word);
+  const dateTag = todayKey();
+  {
     const tx = db.transaction(STORE, 'readwrite');
     const store = tx.objectStore(STORE);
-    const existing = await requestToPromise(
+    const existing = (await requestToPromise(
       store.index(IDX_WORD_DATETAG).get(IDBKeyRange.only([word, dateTag])),
-    );
+    )) as Word | undefined;
 
     if (existing) {
-      const tags = mergeTags((existing as Word).tags ?? [], capture.tags ?? []);
-      if (tags.length === ((existing as Word).tags ?? []).length) {
+      const tags = mergeTags(existing.tags ?? [], capture.tags ?? []);
+      const needsDefinition = (existing.meanings?.length ?? 0) === 0 && hasMeaning(capture.meanings);
+      const tagsChanged = tags.length !== (existing.tags ?? []).length;
+
+      if (!tagsChanged && !needsDefinition) {
         await txDone(tx);
-        return { outcome: 'skipped', id: (existing as Word).id };
+        return { outcome: 'skipped', id: existing.id, withDefinition: (existing.meanings?.length ?? 0) > 0 };
       }
-      (existing as Word).tags = tags;
-      (existing as Word).updatedAt = Date.now();
+
+      existing.tags = tags;
+      existing.updatedAt = Date.now();
+      if (needsDefinition) {
+        existing.meanings = capture.meanings ?? [];
+        if (!existing.phonetic && capture.phonetic) existing.phonetic = capture.phonetic;
+        if (!existing.example && capture.example) existing.example = capture.example;
+        existing.source = 'dictionary';
+      }
       store.put(existing);
       await txDone(tx);
-      return { outcome: 'merged', id: (existing as Word).id };
+      return { outcome: 'merged', id: existing.id, withDefinition: (existing.meanings?.length ?? 0) > 0 };
     }
 
     const now = Date.now();
     const entity: Word = {
       word,
       display: capture.display?.trim() || capture.word.trim(),
-      meanings: [],
+      meanings: capture.meanings ?? [],
       dateTag,
       tags: mergeTags(capture.tags ?? [], []),
-      source: 'web',
+      source: hasMeaning(capture.meanings) ? 'dictionary' : 'web',
       createdAt: now,
       updatedAt: now,
       ...INITIAL_SRS,
       nextReviewDate: dateTag,
     };
+    if (capture.phonetic) entity.phonetic = capture.phonetic;
+    if (capture.example) entity.example = capture.example;
+
     const key = await requestToPromise(store.add(entity));
     await txDone(tx);
-    return { outcome: 'created', id: Number(key) };
+    return { outcome: 'created', id: Number(key), withDefinition: hasMeaning(capture.meanings) };
+  }
+}
+
+function hasMeaning(meanings?: WordMeaning[]): boolean {
+  return (meanings ?? []).some((m) => m.definition.trim().length > 0);
+}
+
+export async function countDueWords(today = todayKey()): Promise<number> {
+  const db = await openDatabase();
+  try {
+    return await countDueIn(db, today);
   } finally {
     db.close();
   }
 }
 
-/** 到期数量（nextReviewDate <= today），用于刷新徽章 */
-export async function countDueWords(today = todayKey()): Promise<number> {
-  const db = await openDatabase();
-  try {
-    const tx = db.transaction(STORE, 'readonly');
-    const store = tx.objectStore(STORE);
-    const count = await requestToPromise(
-      store.index(IDX_NEXT_REVIEW).count(IDBKeyRange.upperBound(today)),
-    );
-    await txDone(tx);
-    return count;
-  } finally {
-    db.close();
-  }
+/**
+ * 到期数量（nextReviewDate <= today），用于刷新徽章。
+ *
+ * V3 起学习阶段的日内复习（5 分钟 / 30 分钟 / 12 小时）会把 dueAt 写成精确时刻，
+ * nextReviewDate 停留在「今天」，所以索引 count 会把还没到点的词也算进去。
+ * 这里用 cursor 遍历粗筛结果，按「nextReviewDate < today 或 dueAt <= now」精确计数。
+ */
+async function countDueIn(db: IDBDatabase, today = todayKey()): Promise<number> {
+  const tx = db.transaction(STORE, 'readonly');
+  const store = tx.objectStore(STORE);
+  const now = Date.now();
+
+  let count = 0;
+  await new Promise<void>((resolve, reject) => {
+    const request = store.index(IDX_NEXT_REVIEW).openCursor(IDBKeyRange.upperBound(today));
+    request.onsuccess = () => {
+      const cursor = request.result;
+      if (!cursor) {
+        resolve();
+        return;
+      }
+      const word = cursor.value as Word;
+      if (word.nextReviewDate < today || word.dueAt == null || word.dueAt <= now) {
+        count += 1;
+      }
+      cursor.continue();
+    };
+    request.onerror = () => reject(request.error ?? new Error('count cursor failed'));
+  });
+  await txDone(tx);
+  return count;
 }
 
 function todayKey(date = new Date()): string {

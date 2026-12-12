@@ -18,9 +18,9 @@
 import { cleanSelection, isTermLike } from '../shared/term';
 import { STORAGE_KEY_DEBUG_CS } from '../shared/constants';
 
-const VERSION = '3.0.0';
-const BUBBLE_ID = 'word-buddy-bubble';
-const STYLE_ID = 'word-buddy-bubble-style';
+const VERSION = '3.0.1';
+/** 宿主元素 id —— 唯一一个挂到页面 DOM 上的节点，其余全部在 Shadow DOM 内 */
+const HOST_ID = 'word-buddy-host';
 const FEEDBACK_MS = 2600;
 
 /** 是否输出详细日志（由 storage 开关控制） */
@@ -52,8 +52,14 @@ function loadDebugFlag(): void {
 /*                              样式                                   */
 /* ------------------------------------------------------------------ */
 
+/**
+ * 气泡样式。放进 Shadow DOM，因此：
+ *  - 选择器只在本影子树内生效，不可能与宿主页面的 class 撞车；
+ *  - 不受宿主页面 CSS（比如全局 button { all: unset } 或深色滤镜）污染；
+ *  - 页面的 CSP style-src 管不到影子树内的 <style>，气泡不会被"样式失效"变成隐形。
+ */
 const BUBBLE_STYLE = `
-#${BUBBLE_ID} {
+.wb-bubble {
   position: fixed;
   z-index: 2147483647;
   display: flex;
@@ -69,8 +75,9 @@ const BUBBLE_STYLE = `
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
+  pointer-events: auto;
 }
-#${BUBBLE_ID} button {
+.wb-bubble button {
   all: unset;
   cursor: pointer;
   padding: 3px 6px;
@@ -78,12 +85,12 @@ const BUBBLE_STYLE = `
   font: inherit;
   color: #2546ae;
 }
-#${BUBBLE_ID} button[data-act='add'] { background: #eef4ff; font-weight: 600; }
-#${BUBBLE_ID} button[data-act='add']:hover { background: #dbe7ff; }
-#${BUBBLE_ID} button[data-act='close'] { color: #94a3b8; padding: 3px 4px; }
-#${BUBBLE_ID} button[data-act='close']:hover { color: #64748b; background: #f1f5f9; }
-#${BUBBLE_ID}[data-state='done'] button[data-act='add'] { background: #dcfce7; color: #15803d; }
-#${BUBBLE_ID}[data-state='error'] button[data-act='add'] { background: #fee2e2; color: #b91c1c; }
+.wb-bubble button[data-act='add'] { background: #eef4ff; font-weight: 600; }
+.wb-bubble button[data-act='add']:hover { background: #dbe7ff; }
+.wb-bubble button[data-act='close'] { color: #94a3b8; padding: 3px 4px; }
+.wb-bubble button[data-act='close']:hover { color: #64748b; background: #f1f5f9; }
+.wb-bubble[data-state='done'] button[data-act='add'] { background: #dcfce7; color: #15803d; }
+.wb-bubble[data-state='error'] button[data-act='add'] { background: #fee2e2; color: #b91c1c; }
 `;
 
 /* ------------------------------------------------------------------ */
@@ -94,32 +101,47 @@ const BUBBLE_STYLE = `
 /*                              气泡 UI                                */
 /* ------------------------------------------------------------------ */
 
-function ensureStyle(): void {
-  if (document.getElementById(STYLE_ID)) return;
+/** 宿主元素：占满视口、不吃事件，只作为影子树的挂载点 */
+function ensureHost(): { host: HTMLElement; root: ShadowRoot } {
+  const existing = document.getElementById(HOST_ID) as HTMLElement | null;
+  if (existing?.shadowRoot) return { host: existing, root: existing.shadowRoot };
+
+  const host = existing ?? document.createElement('div');
+  host.id = HOST_ID;
+  // 关键：宿主本身不能拦截任何事件，否则会挡住页面自己的点击
+  host.style.cssText =
+    'all:initial;position:fixed;top:0;left:0;width:0;height:0;z-index:2147483647;pointer-events:none;';
+  const root = existing?.shadowRoot ?? host.attachShadow({ mode: 'open' });
+
   const style = document.createElement('style');
-  style.id = STYLE_ID;
   style.textContent = BUBBLE_STYLE;
-  (document.head ?? document.documentElement).appendChild(style);
+  root.appendChild(style);
+  if (!host.isConnected) (document.body ?? document.documentElement).appendChild(host);
+  return { host, root };
 }
 
 function getBubble(): HTMLDivElement | null {
-  return document.getElementById(BUBBLE_ID) as HTMLDivElement | null;
+  const root = document.getElementById(HOST_ID)?.shadowRoot;
+  return root?.querySelector<HTMLDivElement>('.wb-bubble') ?? null;
 }
 
-/** 宿主容器兜底：某些页面 document.body 尚未就绪或不存时挂到 html 上 */
-function host(): HTMLElement {
-  return document.body ?? document.documentElement;
+/** 判断事件是否发生在气泡上（Shadow DOM 会把 target 重定向成宿主元素） */
+function eventInsideBubble(event: Event): boolean {
+  const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+  if (path.some((node) => node instanceof HTMLElement && node.classList?.contains('wb-bubble'))) {
+    return true;
+  }
+  const host = document.getElementById(HOST_ID);
+  return host ? event.target === host : false;
 }
 
 function ensureBubble(): HTMLDivElement {
-  ensureStyle();
-  const existing = getBubble();
-  if (existing && existing.isConnected) return existing;
-
-  if (existing && !existing.isConnected) existing.remove();
+  const { root } = ensureHost();
+  const existing = root.querySelector<HTMLDivElement>('.wb-bubble');
+  if (existing) return existing;
 
   const bubble = document.createElement('div');
-  bubble.id = BUBBLE_ID;
+  bubble.className = 'wb-bubble';
   bubble.innerHTML =
     '<button type="button" data-act="add">＋ 添加到 WordBuddy</button>' +
     '<button type="button" data-act="close" title="关闭">✕</button>';
@@ -142,7 +164,7 @@ function ensureBubble(): HTMLDivElement {
       void capture(word, bubble);
     }
   });
-  host().appendChild(bubble);
+  root.appendChild(bubble);
   return bubble;
 }
 
@@ -172,7 +194,6 @@ function showBubble(text: string, rect: DOMRect): void {
   bubble.dataset.word = text;
   const addButton = bubble.querySelector<HTMLButtonElement>("button[data-act='add']");
   if (addButton) addButton.textContent = '＋ 添加到 WordBuddy';
-  host().appendChild(bubble); // 幂等：已在 DOM 中则只是移动位置
   positionBubble(bubble, rect);
   logDebug('气泡已显示', JSON.stringify(text));
 }
@@ -215,13 +236,16 @@ async function capture(rawWord: string, bubble: HTMLDivElement | null): Promise<
   }
 
   try {
+    // 只发送用户选中的这一条词条本身。
+    // 早期版本还附带 location.href 和 document.title，那等于把浏览记录写进本地库、
+    // 并可能随备份导出——与「绝不后台偷偷读取网页数据」的承诺相悖，已移除。
     const response = (await chrome.runtime.sendMessage({
       type: 'CAPTURE_SELECTION',
       word,
       display,
-      url: location.href,
-      pageTitle: document.title,
-    })) as { ok?: boolean; saved?: string; id?: number } | undefined;
+    })) as
+      | { ok?: boolean; saved?: string; id?: number; withDefinition?: boolean }
+      | undefined;
 
     if (!response?.ok) {
       warn('后台拒绝了本次收录', response);
@@ -237,7 +261,7 @@ async function capture(rawWord: string, bubble: HTMLDivElement | null): Promise<
       feedback(bubble, true, '✔ 今天已收录过');
       return;
     }
-    feedback(bubble, true, '✔ 已保存到 WordBuddy');
+    feedback(bubble, true, response.withDefinition ? '✔ 已保存（含释义）' : '✔ 已保存，稍后补释义');
     log('划词已入库', display, response.saved ?? '', response.id ?? '');
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -288,14 +312,30 @@ function handleSelection(force = false): void {
 
 document.addEventListener(
   'mouseup',
-  () => {
+  (event) => {
+    if (eventInsideBubble(event)) return;
     // 等浏览器完成选区更新（Chrome 在 mouseup 之后才最终 Selection）
     window.setTimeout(() => handleSelection(), 10);
   },
   { passive: true },
 );
 
-// 键盘扩展选择（Shift + 方向键 / Ctrl+A 之类）之后也要能出气泡
+/**
+ * 键盘扩展选择（Shift + 方向键 / Ctrl+A 之类）之后也要能出气泡。
+ * 按住 Shift 连按方向键时 keyup 会非常密集，而 handleSelection 里有
+ * getBoundingClientRect() —— 每次调用都会强制同步布局（reflow）。
+ * 这里节流到 ~90ms 一次，实测连续选词不再掉帧。
+ */
+let keyupScheduled = false;
+function scheduleSelectionFromKeyboard(): void {
+  if (keyupScheduled) return;
+  keyupScheduled = true;
+  window.setTimeout(() => {
+    keyupScheduled = false;
+    handleSelection(true);
+  }, 90);
+}
+
 document.addEventListener(
   'keyup',
   (event) => {
@@ -305,7 +345,7 @@ document.addEventListener(
     }
     const hasModifier = event.shiftKey || event.ctrlKey || event.metaKey;
     if (hasModifier || event.key.startsWith('Arrow')) {
-      window.setTimeout(() => handleSelection(true), 10);
+      scheduleSelectionFromKeyboard();
     }
   },
   { passive: true },

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { ReviewQuality, Word } from '../db/types';
-import { previewIntervals } from '../core/SM2Engine';
+import { formatInterval, previewIntervals } from '../core/SM2Engine';
 import type { CoachGrade } from '../core/SentenceCoachService';
 import { SentenceCoach } from './SentenceCoach';
 
@@ -60,8 +60,9 @@ export function WordCard({
         repetitions: word.repetitions,
         interval: word.interval,
         easeFactor: word.easeFactor,
+        phase: word.phase,
       }),
-    [word.repetitions, word.interval, word.easeFactor],
+    [word.repetitions, word.interval, word.easeFactor, word.phase],
   );
 
   const hasMeaning = word.meanings.length > 0;
@@ -80,9 +81,15 @@ export function WordCard({
             </p>
           ) : null}
           <p>易错 {word.lapses} 次</p>
-          <p>
-            间隔 {word.interval} 天 · EF {word.easeFactor}
-          </p>
+          {word.phase === 'learning' ? (
+            <p>
+              学习阶段 · 第 {Math.min(word.repetitions + 1, 8)} / 8 步
+            </p>
+          ) : (
+            <p>
+              间隔 {Math.round(word.interval)} 天 · EF {word.easeFactor}
+            </p>
+          )}
         </div>
       </header>
 
@@ -150,7 +157,7 @@ export function WordCard({
                     onClick={() => onRecall(q)}
                   >
                     <span className="text-xs font-semibold">{QUALITY_LABELS[q]}</span>
-                    <span className="text-[11px] text-slate-400">+{intervals[q]} 天</span>
+                    <span className="text-[11px] text-slate-400">{formatInterval(intervals[q])}</span>
                   </button>
                 ))}
               </div>
@@ -164,7 +171,7 @@ export function WordCard({
                     onClick={() => onRecall(q)}
                   >
                     <span className="text-xs font-semibold">{QUALITY_LABELS[q]}</span>
-                    <span className="text-[11px] text-slate-400">+{intervals[q]} 天</span>
+                    <span className="text-[11px] text-slate-400">{formatInterval(intervals[q])}</span>
                   </button>
                 ))}
               </div>
